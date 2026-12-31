@@ -1,0 +1,54 @@
+/* Looks like Zambia's green road signs, because the question here is always "how far, and is it worth it?" */
+@font-face { font-family: Barlow; src: url(fonts/barlow-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Barlow; src: url(fonts/barlow-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+:root { --main: hsl(160 100% 18%); --on-main: #fff; --link: hsl(160 100% 20%); --ink: hsl(160 30% 10%); --soft: hsl(160 8% 34%); --edge: hsl(160 8% 48%); --line: hsl(150 12% 84%); --page: #fff; --focus: hsl(210 100% 40%); --bad: hsl(4 78% 40%); --road: hsl(50 100% 56%); --round: 4px; font-family: Barlow, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: var(--page); font-size: 16px; line-height: 1.5; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 24px; line-height: 1.2; }
+h2 { font-size: 24px; line-height: 1.25; }
+h3 { font-size: 18px; line-height: 1.35; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+main { padding: 32px 0 64px; }
+.lead { max-width: 65ch; margin: 4px 0 24px; color: var(--soft); }
+.soft { color: var(--soft); }
+.small { font-size: 14px; }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+.bar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin: 0 0 24px; }
+.stack > * + * { margin-top: 16px; }
+.two { display: grid; gap: 32px 48px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .two { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); } }
+label.field { display: grid; gap: 4px; font-weight: 700; font-size: 14px; min-width: 0; }
+input:not([type=checkbox]):not([type=radio]), select, textarea { font: inherit; font-weight: 400; font-size: 16px; color: inherit; background: #fff; width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: var(--round); }
+textarea { min-height: 128px; resize: vertical; }
+input[type=checkbox], input[type=radio] { width: 20px; height: 20px; margin: 0; accent-color: var(--main); flex: none; }
+button, .button { font: inherit; font-weight: 700; min-height: 44px; padding: 8px 16px; border: 1px solid var(--main); border-radius: var(--round); background: var(--main); color: var(--on-main); cursor: pointer; text-decoration: none; touch-action: manipulation; }
+button.quiet { background: transparent; color: var(--link); border-color: var(--edge); }
+button.link { min-height: 44px; padding: 8px 4px; border: 0; background: none; color: var(--link); font-weight: 400; text-decoration: underline; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+@media (hover: hover) { button:not(:disabled):hover { filter: brightness(.92); } }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a { color: var(--link); }
+.note { min-height: 24px; font-weight: 700; } .note.bad { color: var(--bad); }
+.scroll { overflow-x: auto; max-width: 100%; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 14px; color: var(--soft); vertical-align: bottom; }
+th.num { text-align: right; }
+th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+tbody th { font-size: 16px; color: var(--ink); vertical-align: middle; }
+ul.plain, ol.plain { list-style: none; margin: 0; padding: 0; }
+nav.tabs { display: flex; flex-wrap: wrap; gap: 0 4px; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 48px; color: var(--soft); font-size: 14px; } footer p { max-width: 75ch; }
+.empty { padding: 24px 0; color: var(--soft); max-width: 55ch; }
+body { font-size: 18px; } main { padding-top: 16px; padding-bottom: 64px; }
+header { background: var(--main); color: #fff; padding: 24px 0; } header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; } h1 { font-size: 36px; line-height: 1; } header p { margin-top: 8px; }
+nav a { color: #fff; text-decoration: none; padding: 8px 16px; border: 2px solid transparent; border-radius: 6px; } nav a[aria-current] { border-color: #fff; font-weight: 700; } @media (min-width: 720px) { nav.tabs { margin-left: -16px; } } header :focus-visible { outline-color: var(--road); }
+.ask .field { flex: 1 1 200px; } .journey { display: grid; gap: 24px 48px; grid-template-columns: minmax(0, 1fr); } @media (min-width: 900px) { .journey { grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr); } }
+.map svg { display: block; width: 100%; height: auto; } .land { fill: hsl(150 26% 91%); stroke: hsl(150 16% 60%); stroke-width: 1.500; } .way { fill: none; stroke: hsl(160 10% 52%); stroke-width: 2; stroke-dasharray: 3 7; } .way.on { stroke: var(--main); stroke-width: 7; stroke-dasharray: none; } .stop { fill: #fff; stroke: var(--main); stroke-width: 3; } .stop.on { fill: var(--main); } .me { fill: var(--road); stroke: var(--ink); stroke-width: 3; } .map text { font: 400 19px Barlow, sans-serif; fill: var(--ink); paint-order: stroke; stroke: hsl(150 26% 94%); stroke-width: 5px; stroke-linejoin: round; } .map .here { font-weight: 700; font-size: 22px; }
+.signs li + li { margin-top: 8px; } .signs button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; text-align: left; font-weight: 400; padding: 12px 16px; background: #fff; color: var(--ink); border: 2px solid var(--edge); border-radius: 6px; } .signs span { grid-column: 1 / -1; } .signs small { grid-column: 1 / -1; font-size: 14px; color: var(--soft); } .signs button[aria-pressed=true] { background: var(--main); border-color: var(--main); color: #fff; } .signs button[aria-pressed=true] small { color: hsl(150 50% 88%); }
+.book { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+.loads > li { padding: 24px 0; border-top: 1px solid var(--line); display: grid; gap: 16px; justify-items: start; } .loads .bar { margin: 0; } .loads a { display: inline-block; padding: 8px 0; } fieldset { border: 0; padding: 0; margin: 0; } legend { font-weight: 700; padding: 0; } .tick { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.steps { display: flex; width: 100%; max-width: 560px; } .steps li { flex: 1; font-size: 14px; color: var(--soft); padding-top: 24px; position: relative; } .steps li::before { content: ''; position: absolute; top: 8px; left: 0; right: 0; height: 4px; background: var(--line); } .steps li::after { content: ''; position: absolute; top: 2px; left: 0; width: 12px; height: 12px; border: 2px solid var(--edge); border-radius: 50%; background: #fff; } .steps .done { color: var(--ink); } .steps .done::before { background: var(--main); } .steps .done::after { background: var(--main); border-color: var(--main); } .steps [aria-current] { font-weight: 700; } .steps [aria-current]::before { background: var(--line); }
+.share { background: var(--road); padding: 8px 16px; border-radius: 4px; }
+@media (max-width: 600px) { .map text { font-size: 26px; } .map .here { font-size: 30px; } }

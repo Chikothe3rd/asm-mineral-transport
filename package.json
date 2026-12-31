@@ -1,0 +1,8 @@
+{
+  "name": "asm-mineral-transport",
+  "version": "1.0.0",
+  "description": "Small-scale miners in Zambia find the closest mineral market and ask for transport. Works offline.",
+  "type": "module",
+  "private": true,
+  "scripts": { "start": "python3 -m http.server 8000", "test": "node --test" }
+}
